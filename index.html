@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>AGRI-TECH AMMAR | مبيدات زراعية عالمية</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* متغيرات الألوان الزراعية */
+        :root {
+            --primary-green: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #81c784;
+            --accent-lime: #cddc39;
+            --sun-yellow: #ffd600;
+            --white: #ffffff;
+            --offwhite: #f8f9e6;
+            --black: #263238;
+            --gray: #eceff1;
+            --shadow: 0 5px 20px rgba(0, 40, 0, 0.15);
+            --shadow-strong: 0 10px 30px rgba(0, 60, 0, 0.2);
+            --gradient-green: linear-gradient(145deg, #2e7d32, #1b5e20);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f5e6 0%, #f0f4e8 100%);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* شريط التنقل المحسن */
+        .navbar {
+            background: rgba(27, 94, 32, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent-lime);
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* اللوجو المحسن مع خاصية التكبير */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-lime);
+            background: white;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .logo-img {
+                width: 65px;
+                height: 65px;
+                border-width: 3px;
+            }
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: var(--sun-yellow);
+        }
+
+        /* مودال تكبير اللوجو */
+        .logo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 30px;
+            border: 4px solid var(--accent-lime);
+            box-shadow: 0 0 50px rgba(205, 220, 57, 0.3);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .logo-modal .close-logo {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logo-modal .close-logo:hover {
+            color: var(--accent-lime);
+            transform: scale(1.1);
+        }
+
+        .logo-text {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--accent-lime);
+            display: inline-block;
+        }
+
+        /* القائمة المحسنة */
+        .nav-links {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            list-style: none;
+            margin-top: 1rem;
+            background: var(--primary-dark);
+            border-radius: 15px;
+            padding: 1rem;
+            border: 2px solid var(--accent-lime);
+        }
+
+        .nav-links.show {
+            display: flex;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: block;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links a:last-child {
+            border-bottom: none;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-lime);
+            color: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+
+        @media (min-width: 992px) {
+            .nav-links {
+                display: flex !important;
+                width: auto;
+                flex-direction: row;
+                margin-top: 0;
+                background: transparent;
+                border: none;
+                padding: 0;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 1rem;
+                border-radius: 30px;
+                font-size: 0.95rem;
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: none !important;
+            }
+        }
+
+        .menu-toggle {
+            display: block;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* الهيرو المحسن */
+        .hero {
+            min-height: 100vh;
+            margin-top: 70px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                margin-top: 80px;
+            }
+        }
+
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(27,94,32,0.6), rgba(46,125,50,0.5));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-lime);
+            display: block;
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            padding: 0 1rem;
+        }
+
+        /* الأزرار المحسنة */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent-lime);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            width: calc(100% - 2rem);
+            max-width: 250px;
+        }
+
+        @media (min-width: 480px) {
+            .btn {
+                width: auto;
+                padding: 0.8rem 2rem;
+            }
+        }
+
+        .btn:hover {
+            background: var(--sun-yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-lime);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-lime);
+            color: var(--primary-dark);
+        }
+
+        /* الأيقونات العائمة المحسنة */
+        .float-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            border: 2px solid white;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @media (min-width: 768px) {
+            .float-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 2.2rem;
+            }
+        }
+
+        .float-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            animation: none;
+        }
+
+        .float-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .float-btn.whatsapp:hover {
+            background: #128C7E;
+        }
+
+        .float-btn.facebook {
+            background: #1877f2;
+        }
+
+        .float-btn.facebook:hover {
+            background: #0d5ab9;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            }
+        }
+
+        /* الإحصائيات المحسنة */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 30px;
+            margin: -2rem auto 2rem;
+            width: 95%;
+            max-width: 1000px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary-green);
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 640px) {
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 2rem;
+                margin: -3rem auto 3rem;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: var(--primary-green);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        /* الأقسام المحسنة */
+        section {
+            padding: 2.5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '🌱';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* فلتر المبيدات المحسن */
+        .filter-section {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 30px;
+            margin: 1rem auto 2rem;
+            max-width: 900px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--primary-light);
+            width: 95%;
+        }
+
+        .filter-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .filter-buttons {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .filter-btn {
+            padding: 0.7rem 0.5rem;
+            border: none;
+            background: transparent;
+            color: var(--primary-dark);
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 480px) {
+            .filter-btn {
+                font-size: 0.9rem;
+                padding: 0.8rem 0.8rem;
+            }
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* بطاقات المبيدات المحسنة */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 0 0.5rem;
+        }
+
+        @media (min-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--primary-light);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--sun-yellow);
+            color: var(--primary-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.7rem;
+            z-index: 2;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .product-img {
+                height: 220px;
+            }
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-brand {
+            color: var(--primary-green);
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-details {
+            background: var(--gray);
+            padding: 0.8rem;
+            border-radius: 15px;
+            margin: 0.8rem 0;
+            flex: 1;
+        }
+
+        .product-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .product-detail-item i {
+            color: var(--primary-green);
+            width: 18px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin: 0.8rem 0;
+        }
+
+        .product-price small {
+            font-size: 0.8rem;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            flex: 2;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+
+        .btn-details {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.7rem 1rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .btn-details:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* البراندات المحسنة */
+        .brands-section {
+            background: var(--gradient-green);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 0 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .brands-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .brands-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .brand-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--accent-lime);
+        }
+
+        .brand-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .brand-card i {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-lime);
+        }
+
+        .brand-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .brand-card p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* أقسام المبيدات المحسنة */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 0 0.5rem;
+        }
+
+        @media (min-width: 480px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .service-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--primary-green);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+        }
+
+        /* المادة الفعالة */
+        .active-ingredient {
+            background: var(--accent-lime);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* الفوتر المحسن */
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 2rem 0 1rem;
+            border-top: 5px solid var(--accent-lime);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            color: var(--accent-lime);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 0.9rem;
+            margin-bottom: 0.7rem;
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-lime);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--primary-light);
+            font-size: 0.8rem;
+        }
+
+        /* مودال التفاصيل المحسن */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            left: 1rem;
+            top: 0.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- مودال تكبير اللوجو -->
+    <div class="logo-modal" id="logoModal" onclick="closeLogoModal()">
+        <span class="close-logo" onclick="closeLogoModal(event)">&times;</span>
+        <img src="logo.png" alt="AGRI-TECH AMMAR" id="expandedLogo" onerror="this.src='https://via.placeholder.com/500x500/2e7d32/ffffff?text=AGRI-TECH+AMMAR'">
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="openLogoModal()">
+                <img src="logo.png" alt="AGRI-TECH AMMAR" class="logo-img" onerror="this.src='https://via.placeholder.com/65x65/2e7d32/ffffff?text=🌱'">
+                <div class="logo-text"> شركه:  AMMAR <span>AGRI-TECH</span></div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">المبيدات</a></li>
+                <li><a href="#brands">البراندات</a></li>
+                <li><a href="#categories">الأقسام</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- الهيرو مع فيديو -->
+    <section id="home" class="hero">
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="viodo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1>AGRI-TECH <span>AMMAR</span></h1>
+            <p>أفضل المبيدات الزراعية العالمية - حلول متكاملة لمحاصيلك</p>
+            <div>
+                <a href="#products" class="btn"><i class="fas fa-seedling"></i> تسوق الآن</a>
+                <a href="#" class="btn btn-outline" onclick="openWhatsApp('استفسار عام عن المبيدات')"><i class="fab fa-whatsapp"></i> استشارة مجانية</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأيقونات العائمة (واتساب وفيسبوك) -->
+    <div class="float-buttons">
+        <a href="https://wa.me/201287478593?text=مرحباً%20أريد%20الاستفسار%20عن%20المبيدات" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1Am4DSs76y/" class="float-btn facebook" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- الإحصائيات -->
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">٢٥+</div>
+            <div class="stat-label">براند عالمي</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">١٢٠+</div>
+            <div class="stat-label">نوع مبيد</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">١٥٠٠٠+</div>
+            <div class="stat-label">عميل</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">٩٨٪</div>
+            <div class="stat-label">رضا العملاء</div>
+        </div>
+    </div>
+
+    <!-- فلتر المبيدات -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">مبيداتنا المتميزة</h2>
+            <p class="section-subtitle">اختر المبيد المناسب لمحصولك</p>
+            
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+                    <button class="filter-btn" onclick="filterProducts('insecticide')">حشرات</button>
+                    <button class="filter-btn" onclick="filterProducts('fungicide')">فطريات</button>
+                    <button class="filter-btn" onclick="filterProducts('herbicide')">حشائش</button>
+                    <button class="filter-btn" onclick="filterProducts('acaricide')">أكاروسات</button>
+                </div>
+            </div>
+
+            <!-- المبيدات - 28 منتج -->
+            <div class="products-grid" id="productsGrid">
+                <!-- مبيدات حشرية (Insecticides) - 10 منتجات -->
+                <!-- 1. كونفيدور -->
+                <div class="product-card" data-category="insecticide">
+                    <div class="product-badge">الأكثر مبيعاً</div>
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باير - Bayer</div>
+                        <div class="product-name">كونفيدور</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> إيميداكلوبريد 35%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري جهازي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - الذباب الأبيض - التربس</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد كونفيدور')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('كونفيدور')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. أكتارا -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">أكتارا</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> ثياميثوكسام 25%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري جهازي قوي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - الذباب الأبيض - الجاسيد</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٥٠ <small>جنيه / ١٠٠ جم</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد أكتارا')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('أكتارا')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. فيرتيمك -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">فيرتيمك</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> أبامكتين 1.8%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري وأكاروسي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>التربس - العنكبوت - صانعات الأنفاق</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد فيرتيمك')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('فيرتيمك')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. موسبيلان -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ نيبون سودا - Nippon Soda</div>
+                        <div class="product-name">موسبيلان</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> أسيتامبريد 20%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري جهازي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - الذباب الأبيض - البق الدقيقي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٠ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٨٠ <small>جنيه / ٢٥٠ جم</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد موسبيلان')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('موسبيلان')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. لانيت -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ دو بونت - DuPont</div>
+                        <div class="product-name">لانيت</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> ميثوميل 90%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري بالملامسة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>دودة ورق القطن - المن - التربس</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٥٠ <small>جنيه / كجم</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد لانيت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('لانيت')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. رادنت -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باسف - BASF</div>
+                        <div class="product-name">رادنت</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> كلورفينابير 24%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري واسع</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>ديدان الأوراق - التربس - المن</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد رادنت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('رادنت')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. تيلدور -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باير - Bayer</div>
+                        <div class="product-name">تيلدور</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> ديلتامثرين 2.5%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري بيرثرويدي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - التربس - ديدان الأوراق</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">١٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد تيلدور')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('تيلدور')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. أدميرال -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سوميتومو - Sumitomo</div>
+                        <div class="product-name">أدميرال</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> بيربروكسيفين 10%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>منظم نمو الحشرات</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - الذباب الأبيض - البق الدقيقي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٥٥٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد أدميرال')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('أدميرال')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. ماتش -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">ماتش</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> لوفينورون 5%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد بيولوجي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>ديدان الأوراق - دودة الحشد</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد ماتش')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('ماتش')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. ساموراي -->
+                <div class="product-card" data-category="insecticide">
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" alt="مبيد حشري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ أدفانتا - Advanta</div>
+                        <div class="product-name">ساموراي</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> إيميداكلوبريد 20%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-bug"></i>
+                                <span>مبيد حشري جهازي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>المن - الذباب الأبيض - التربس</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد ساموراي')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('ساموراي')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مبيدات فطرية (Fungicides) - 8 منتجات -->
+                <!-- 11. أميستار -->
+                <div class="product-card" data-category="fungicide">
+                    <div class="product-badge">الأفضل للفطريات</div>
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">أميستار</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> أزوكسي ستروبين 25%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري وقائي وعلاجي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>البياض الدقيقي - الندوات - الصدأ</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٥٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد أميستار')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('أميستار')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. إينفينيتو -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باير - Bayer</div>
+                        <div class="product-name">إينفينيتو</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> فلوبيكوليد + بروباموكارب</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري مركب</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>البياض الزغبي - اللفحة المتأخرة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٢١ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٦٥٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد إينفينيتو')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('إينفينيتو')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. توباس -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">توباس</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> بنكونازول 10%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري علاجي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>البياض الدقيقي - الصدأ - التبقع</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٥٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد توباس')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('توباس')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. ريدوميل جولد -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">ريدوميل جولد</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> ميتالاكسيل + مانكوزيب</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري وقائي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>اللفحة المتأخرة - الندوات - البياض</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٢٠ <small>جنيه / كجم</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد ريدوميل جولد')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('ريدوميل جولد')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. سكور -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">سكور</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> دايفينوكونازول 25%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري علاجي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>التبقع - البياض الدقيقي - الصدأ</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٦٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد سكور')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('سكور')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. كوسيد -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ دو بونت - DuPont</div>
+                        <div class="product-name">كوسيد</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> هيدروكسيد النحاس 77%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري نحاسي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>التبقع - اللفحة - أعفان الثمار</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٣ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٢٠ <small>جنيه / كجم</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد كوسيد')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('كوسيد')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17. مونكوت -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">مونكوت</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> فلوديوكسونيل 50%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>معامل بذور فطري</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>أعفان الجذور - موت البادرات</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>معامل بذور</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٢٠ <small>جنيه / عبوة</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد مونكوت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('مونكوت')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 18. بيليز -->
+                <div class="product-card" data-category="fungicide">
+                    <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" alt="مبيد فطري" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باسف - BASF</div>
+                        <div class="product-name">بيليز</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> بوسكاليد + بيراكلوستروبين</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>مبيد فطري مركب</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>البياض الدقيقي - الصدأ - التبقع</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٧٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد بيليز')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('بيليز')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مبيدات حشائش (Herbicides) - 6 منتجات -->
+                <!-- 19. راوند أب -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ مونسانتو - Monsanto</div>
+                        <div class="product-name">راوند أب</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> جليفوسات 48%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش شامل</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>جميع المحاصيل الحقلية</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٣ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد راوند أب')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('راوند أب')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20. كلاسيك -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ دو بونت - DuPont</div>
+                        <div class="product-name">كلاسيك</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> كلوريمورون 25%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش انتقائي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>محاصيل البقوليات - فول الصويا</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٦٠ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٩٠ <small>جنيه / عبوة</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد كلاسيك')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('كلاسيك')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21. توبيك -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">توبيك</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> كلودينافوب 15%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش رفيعة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>محاصيل القمح - الشعير</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٣٠ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٥٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد توبيك')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('توبيك')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 22. باراكويت -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">باراكويت</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> باراكوات 20%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش تلامسي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>الحشائش الحولية - البساتين</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: يومان</span>
+                            </div>
+                        </div>
+                        <div class="product-price">١٨٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد باراكويت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('باراكويت')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 23. ستومب -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باسف - BASF</div>
+                        <div class="product-name">ستومب</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> بنديميثالين 45%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش قبلي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>محاصيل الخضر - البصل - الثوم</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٢٠ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٥٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد ستومب')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('ستومب')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 24. أجران -->
+                <div class="product-card" data-category="herbicide">
+                    <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" alt="مبيد حشائش" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">أجران</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> نيكوسلفرون 4%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-tree"></i>
+                                <span>مبيد حشائش ذرة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>الذرة الشامية - الذرة الرفيعة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٣٠ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٩٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد أجران')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('أجران')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مبيدات أكاروسية (Acaricides) - 4 منتجات -->
+                <!-- 25. أورتوس -->
+                <div class="product-card" data-category="acaricide">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" alt="مبيد عنكبوت" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باسف - BASF</div>
+                        <div class="product-name">أورتوس</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> فينبيروكسيمات 5%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-spider"></i>
+                                <span>مبيد أكاروسي متخصص</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>العنكبوت الأحمر - أكاروسات الخضر</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٤٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد أورتوس')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('أورتوس')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 26. فيرتيمك (مكرر لكنه يدخل في الأكاروسات أيضاً) -->
+                <div class="product-card" data-category="acaricide">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" alt="مبيد عنكبوت" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ سينجنتا - Syngenta</div>
+                        <div class="product-name">فيرتيمك</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> أبامكتين 1.8%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-spider"></i>
+                                <span>مبيد أكاروسي وحشري</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>العنكبوت الأحمر - الأكاروسات</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ٧ أيام</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٤٢٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد فيرتيمك للعنكبوت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('فيرتيمك')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 27. نيسورون -->
+                <div class="product-card" data-category="acaricide">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" alt="مبيد عنكبوت" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ نيبون سودا - Nippon Soda</div>
+                        <div class="product-name">نيسورون</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> هيكسيثيازوكس 10%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-spider"></i>
+                                <span>مبيد بيض العنكبوت</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>العنكبوت الأحمر - أكاروسات الفاكهة</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٢٨٠ <small>جنيه / عبوة</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد نيسورون')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('نيسورون')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 28. كوميت -->
+                <div class="product-card" data-category="acaricide">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" alt="مبيد عنكبوت" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-brand">✧ باير - Bayer</div>
+                        <div class="product-name">كوميت</div>
+                        <div class="active-ingredient"><i class="fas fa-flask"></i> فينازاكوين 20%</div>
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <i class="fas fa-spider"></i>
+                                <span>مبيد أكاروسي</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>العنكبوت الأحمر - أكاروسات الخضر</span>
+                            </div>
+                            <div class="product-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>فترة الممانعة: ١٤ يوم</span>
+                            </div>
+                        </div>
+                        <div class="product-price">٣٩٠ <small>جنيه / لتر</small></div>
+                        <div class="product-actions">
+                            <button class="btn-whatsapp" onclick="openWhatsApp('أريد شراء مبيد كوميت')"><i class="fab fa-whatsapp"></i> طلب</button>
+                            <button class="btn-details" onclick="showDetails('كوميت')">تفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- البراندات العالمية -->
+    <section id="brands" class="brands-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">البراندات العالمية</h2>
+            <p class="section-subtitle" style="color: var(--accent-lime);">نوفر أفضل المبيدات من أشهر الشركات العالمية</p>
+            
+            <div class="brands-grid">
+                <div class="brand-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>باير</h3>
+                    <p>Bayer</p>
+                    <p class="active-ingredient">ألمانيا</p>
+                </div>
+                <div class="brand-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>سينجنتا</h3>
+                    <p>Syngenta</p>
+                    <p class="active-ingredient">سويسرا</p>
+                </div>
+                <div class="brand-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>باسف</h3>
+                    <p>BASF</p>
+                    <p class="active-ingredient">ألمانيا</p>
+                </div>
+                <div class="brand-card">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>دو بونت</h3>
+                    <p>DuPont</p>
+                    <p class="active-ingredient">أمريكا</p>
+                </div>
+                <div class="brand-card">
+                    <i class="fas fa-wheat-alt"></i>
+                    <h3>مونسانتو</h3>
+                    <p>Monsanto</p>
+                    <p class="active-ingredient">أمريكا</p>
+                </div>
+                <div class="brand-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>نيبون سودا</h3>
+                    <p>Nippon Soda</p>
+                    <p class="active-ingredient">اليابان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أقسام المبيدات -->
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title">أقسام المبيدات</h2>
+            <p class="section-subtitle">جميع أنواع المبيدات في مكان واحد</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-bug"></i>
+                    <h3>مبيدات حشرية</h3>
+                    <p>Insecticides</p>
+                    <p style="color: var(--primary-green);">أكثر من ٤٠ نوع</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>مبيدات فطرية</h3>
+                    <p>Fungicides</p>
+                    <p style="color: var(--primary-green);">أكثر من ٣٥ نوع</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>مبيدات حشائش</h3>
+                    <p>Herbicides</p>
+                    <p style="color: var(--primary-green);">أكثر من ٣٠ نوع</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-spider"></i>
+                    <h3>مبيدات أكاروسية</h3>
+                    <p>Acaricides</p>
+                    <p style="color: var(--primary-green);">أكثر من ٢٠ نوع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>AGRI-TECH AMMAR</h3>
+                    <p><i class="fas fa-map-marker-alt"></i>KOM HAMADA, AL BUHAYRAH, EGYPT    </p>
+                    <p><i class="fas fa-phone"></i> 01287478593</p>
+                    <p><i class="fas fa-envelope"></i> info@agritech.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المبيدات</a>
+                    <a href="#brands">البراندات</a>
+                    <a href="#categories">الأقسام</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>خدماتنا</h3>
+                    <a href="#" onclick="openWhatsApp('استفسار عن المبيدات')">استشارات زراعية</a>
+                    <a href="#" onclick="openWhatsApp('طلب كتالوج المبيدات')">كتالوج المبيدات</a>
+                    <a href="#" onclick="openWhatsApp('استفسار عن الأسعار')">عروض الأسعار</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fab fa-whatsapp" style="color: #25d366;"></i> ٠١٢٨٧٤٧٨٥٩٣</p>
+                    <p><i class="fab fa-facebook"></i> AGRI-TECH AMMAR</p>
+                    <p><i class="fab fa-instagram"></i> agritech_eg</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© ٢٠٢٤ AGRI-TECH AMMAR - جميع الحقوق محفوظة</p>
+                <p><i class="fas fa-leaf"></i> شركاؤك في زراعة أفضل</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال التفاصيل -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--primary-dark); margin-bottom: 1rem;"></h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // رقم الواتساب
+        const whatsappNumber = "201287478593";
+        
+        // فتح محادثة واتساب
+        function openWhatsApp(message) {
+            const text = encodeURIComponent(`مرحباً، ${message}`);
+            window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+        }
+
+        // قائمة الجوال
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        // فلتر المبيدات
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            products.forEach(product => {
+                if (category === 'all') {
+                    product.style.display = 'flex';
+                } else {
+                    if (product.dataset.category === category) {
+                        product.style.display = 'flex';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // فتح مودال تكبير اللوجو
+        function openLogoModal() {
+            document.getElementById('logoModal').style.display = 'flex';
+        }
+
+        // إغلاق مودال اللوجو
+        function closeLogoModal(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            document.getElementById('logoModal').style.display = 'none';
+        }
+
+        // إظهار التفاصيل
+        function showDetails(productName) {
+            const modal = document.getElementById('detailsModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            let details = '';
+            
+            if (productName === 'كونفيدور') {
+                details = `
+                    <div style="margin: 1rem 0;">
+                        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باير - Bayer</p>
+                        <p><strong>المادة الفعالة:</strong> إيميداكلوبريد 35%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري جهازي</p>
+                        <p><strong>التركيز:</strong> 350 جم/لتر</p>
+                        <p><strong>العبوة:</strong> 1 لتر - 250 مل</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، الذباب الأبيض، التربس</p>
+                        <p><strong>معدل الاستخدام:</strong> 50 مل / 100 لتر ماء</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 320 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد كونفيدور')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'أكتارا') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> ثياميثوكسام 25%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري جهازي</p>
+                        <p><strong>العبوة:</strong> 100 جم - 250 جم</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، الذباب الأبيض، الجاسيد</p>
+                        <p><strong>السعر:</strong> 450 جنيه للعبوة 100 جم</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد أكتارا')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'فيرتيمك') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> أبامكتين 1.8%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري وأكاروسي</p>
+                        <p><strong>العبوة:</strong> 1 لتر - 250 مل</p>
+                        <p><strong>الاستخدام:</strong> مقاومة التربس، العنكبوت، صانعات الأنفاق</p>
+                        <p><strong>معدل الاستخدام:</strong> 75 مل / 100 لتر ماء</p>
+                        <p><strong>فترة الممانعة:</strong> 7 أيام</p>
+                        <p><strong>السعر:</strong> 420 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد فيرتيمك')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'موسبيلان') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> نيبون سودا - Nippon Soda</p>
+                        <p><strong>المادة الفعالة:</strong> أسيتامبريد 20%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري جهازي</p>
+                        <p><strong>العبوة:</strong> 250 جم</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، الذباب الأبيض، البق الدقيقي</p>
+                        <p><strong>معدل الاستخدام:</strong> 25 جم / 100 لتر ماء</p>
+                        <p><strong>فترة الممانعة:</strong> 10 أيام</p>
+                        <p><strong>السعر:</strong> 280 جنيه للعبوة</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد موسبيلان')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'لانيت') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> دو بونت - DuPont</p>
+                        <p><strong>المادة الفعالة:</strong> ميثوميل 90%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري بالملامسة</p>
+                        <p><strong>العبوة:</strong> 1 كجم</p>
+                        <p><strong>الاستخدام:</strong> مقاومة دودة ورق القطن، المن، التربس</p>
+                        <p><strong>معدل الاستخدام:</strong> 300 جم / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 7 أيام</p>
+                        <p><strong>السعر:</strong> 350 جنيه للكجم</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد لانيت')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'رادنت') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باسف - BASF</p>
+                        <p><strong>المادة الفعالة:</strong> كلورفينابير 24%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري واسع</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة ديدان الأوراق، التربس، المن</p>
+                        <p><strong>معدل الاستخدام:</strong> 200 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 480 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد رادنت')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'تيلدور') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باير - Bayer</p>
+                        <p><strong>المادة الفعالة:</strong> ديلتامثرين 2.5%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري بيرثرويدي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، التربس، ديدان الأوراق</p>
+                        <p><strong>معدل الاستخدام:</strong> 300 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 7 أيام</p>
+                        <p><strong>السعر:</strong> 180 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد تيلدور')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'أدميرال') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سوميتومو - Sumitomo</p>
+                        <p><strong>المادة الفعالة:</strong> بيربروكسيفين 10%</p>
+                        <p><strong>الفئة:</strong> منظم نمو الحشرات</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، الذباب الأبيض، البق الدقيقي</p>
+                        <p><strong>معدل الاستخدام:</strong> 250 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 550 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد أدميرال')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'ماتش') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> لوفينورون 5%</p>
+                        <p><strong>الفئة:</strong> مبيد بيولوجي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة ديدان الأوراق، دودة الحشد</p>
+                        <p><strong>معدل الاستخدام:</strong> 400 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 7 أيام</p>
+                        <p><strong>السعر:</strong> 380 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد ماتش')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'ساموراي') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> أدفانتا - Advanta</p>
+                        <p><strong>المادة الفعالة:</strong> إيميداكلوبريد 20%</p>
+                        <p><strong>الفئة:</strong> مبيد حشري جهازي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة المن، الذباب الأبيض، التربس</p>
+                        <p><strong>معدل الاستخدام:</strong> 200 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 220 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد ساموراي')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'أميستار') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> أزوكسي ستروبين 25%</p>
+                        <p><strong>الفئة:</strong> مبيد فطري وقائي وعلاجي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة البياض الدقيقي، الندوات، الصدأ</p>
+                        <p><strong>معدل الاستخدام:</strong> 400 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 580 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد أميستار')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'إينفينيتو') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باير - Bayer</p>
+                        <p><strong>المادة الفعالة:</strong> فلوبيكوليد + بروباموكارب</p>
+                        <p><strong>الفئة:</strong> مبيد فطري مركب</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة البياض الزغبي، اللفحة المتأخرة</p>
+                        <p><strong>معدل الاستخدام:</strong> 400 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 21 يوم</p>
+                        <p><strong>السعر:</strong> 650 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد إينفينيتو')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'توباس') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> بنكونازول 10%</p>
+                        <p><strong>الفئة:</strong> مبيد فطري علاجي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة البياض الدقيقي، الصدأ، التبقع</p>
+                        <p><strong>معدل الاستخدام:</strong> 200 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 250 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد توباس')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'ريدوميل جولد') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> ميتالاكسيل + مانكوزيب</p>
+                        <p><strong>الفئة:</strong> مبيد فطري وقائي</p>
+                        <p><strong>العبوة:</strong> 1 كجم</p>
+                        <p><strong>الاستخدام:</strong> مقاومة اللفحة المتأخرة، الندوات، البياض</p>
+                        <p><strong>معدل الاستخدام:</strong> 2.5 كجم / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 420 جنيه للكجم</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد ريدوميل جولد')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'سكور') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> دايفينوكونازول 25%</p>
+                        <p><strong>الفئة:</strong> مبيد فطري علاجي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة التبقع، البياض الدقيقي، الصدأ</p>
+                        <p><strong>معدل الاستخدام:</strong> 200 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 680 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد سكور')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'كوسيد') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> دو بونت - DuPont</p>
+                        <p><strong>المادة الفعالة:</strong> هيدروكسيد النحاس 77%</p>
+                        <p><strong>الفئة:</strong> مبيد فطري نحاسي</p>
+                        <p><strong>العبوة:</strong> 1 كجم</p>
+                        <p><strong>الاستخدام:</strong> مقاومة التبقع، اللفحة، أعفان الثمار</p>
+                        <p><strong>معدل الاستخدام:</strong> 1.5 كجم / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 3 أيام</p>
+                        <p><strong>السعر:</strong> 220 جنيه للكجم</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد كوسيد')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'مونكوت') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> فلوديوكسونيل 50%</p>
+                        <p><strong>الفئة:</strong> معامل بذور فطري</p>
+                        <p><strong>العبوة:</strong> عبوة خاصة</p>
+                        <p><strong>الاستخدام:</strong> مقاومة أعفان الجذور، موت البادرات</p>
+                        <p><strong>معدل الاستخدام:</strong> 3 جم / كجم بذور</p>
+                        <p><strong>السعر:</strong> 320 جنيه للعبوة</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد مونكوت')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'بيليز') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باسف - BASF</p>
+                        <p><strong>المادة الفعالة:</strong> بوسكاليد + بيراكلوستروبين</p>
+                        <p><strong>الفئة:</strong> مبيد فطري مركب</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة البياض الدقيقي، الصدأ، التبقع</p>
+                        <p><strong>معدل الاستخدام:</strong> 300 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 720 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد بيليز')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'راوند أب') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> مونسانتو - Monsanto</p>
+                        <p><strong>المادة الفعالة:</strong> جليفوسات 48%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش شامل</p>
+                        <p><strong>العبوة:</strong> 1 لتر - 5 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش في جميع المحاصيل</p>
+                        <p><strong>معدل الاستخدام:</strong> 2 لتر / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 3 أيام</p>
+                        <p><strong>السعر:</strong> 220 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد راوند أب')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'كلاسيك') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> دو بونت - DuPont</p>
+                        <p><strong>المادة الفعالة:</strong> كلوريمورون 25%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش انتقائي</p>
+                        <p><strong>العبوة:</strong> عبوة خاصة</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش في البقوليات وفول الصويا</p>
+                        <p><strong>معدل الاستخدام:</strong> 75 جم / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 60 يوم</p>
+                        <p><strong>السعر:</strong> 390 جنيه للعبوة</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد كلاسيك')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'توبيك') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> كلودينافوب 15%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش رفيعة</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش في القمح والشعير</p>
+                        <p><strong>معدل الاستخدام:</strong> 1.5 لتر / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 30 يوم</p>
+                        <p><strong>السعر:</strong> 450 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد توبيك')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'باراكويت') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> باراكوات 20%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش تلامسي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش الحولية في البساتين</p>
+                        <p><strong>معدل الاستخدام:</strong> 2 لتر / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> يومان</p>
+                        <p><strong>السعر:</strong> 180 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد باراكويت')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'ستومب') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باسف - BASF</p>
+                        <p><strong>المادة الفعالة:</strong> بنديميثالين 45%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش قبلي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش في الخضر والبصل والثوم</p>
+                        <p><strong>معدل الاستخدام:</strong> 1.7 لتر / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 20 يوم</p>
+                        <p><strong>السعر:</strong> 350 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد ستومب')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'أجران') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1531750026848-8c78f641f2f1?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> سينجنتا - Syngenta</p>
+                        <p><strong>المادة الفعالة:</strong> نيكوسلفرون 4%</p>
+                        <p><strong>الفئة:</strong> مبيد حشائش ذرة</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة الحشائش في الذرة الشامية</p>
+                        <p><strong>معدل الاستخدام:</strong> 1.5 لتر / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 30 يوم</p>
+                        <p><strong>السعر:</strong> 290 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد أجران')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'أورتوس') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باسف - BASF</p>
+                        <p><strong>المادة الفعالة:</strong> فينبيروكسيمات 5%</p>
+                        <p><strong>الفئة:</strong> مبيد أكاروسي متخصص</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة العنكبوت الأحمر وأكاروسات الخضر</p>
+                        <p><strong>معدل الاستخدام:</strong> 400 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 7 أيام</p>
+                        <p><strong>السعر:</strong> 340 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد أورتوس')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'نيسورون') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> نيبون سودا - Nippon Soda</p>
+                        <p><strong>المادة الفعالة:</strong> هيكسيثيازوكس 10%</p>
+                        <p><strong>الفئة:</strong> مبيد بيض العنكبوت</p>
+                        <p><strong>العبوة:</strong> عبوة خاصة</p>
+                        <p><strong>الاستخدام:</strong> مقاومة العنكبوت الأحمر وأكاروسات الفاكهة</p>
+                        <p><strong>معدل الاستخدام:</strong> 250 جم / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 280 جنيه للعبوة</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد نيسورون')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else if (productName === 'كوميت') {
+                details = `
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=400" style="width: 100%; border-radius: 20px; margin-bottom: 1rem;">
+                        <p><strong>البراند:</strong> باير - Bayer</p>
+                        <p><strong>المادة الفعالة:</strong> فينازاكوين 20%</p>
+                        <p><strong>الفئة:</strong> مبيد أكاروسي</p>
+                        <p><strong>العبوة:</strong> 1 لتر</p>
+                        <p><strong>الاستخدام:</strong> مقاومة العنكبوت الأحمر وأكاروسات الخضر</p>
+                        <p><strong>معدل الاستخدام:</strong> 300 مل / فدان</p>
+                        <p><strong>فترة الممانعة:</strong> 14 يوم</p>
+                        <p><strong>السعر:</strong> 390 جنيه للتر</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="openWhatsApp('أريد شراء مبيد كوميت')">طلب عبر واتساب</button>
+                    </div>
+                `;
+            } else {
+                details = `<p>سيتم إضافة التفاصيل قريباً...</p>`;
+            }
+            
+            modalTitle.textContent = productName;
+            modalContent.innerHTML = details;
+            modal.style.display = 'flex';
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+
+        // إغلاق المودال بالضغط خارج المحتوى
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailsModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+            
+            const logoModal = document.getElementById('logoModal');
+            if (event.target === logoModal) {
+                logoModal.style.display = 'none';
+            }
+        }
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('show');
+            });
+        });
+
+        // تمرير سلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
